@@ -4,7 +4,7 @@ import { AVATARS } from '../data/avatars';
 import { LEVEL_INFO, STATIONS } from '../data/stations';
 import type { Level } from '../types';
 import { SayButton, Toggle, useAutoRead } from './common';
-import { IS_DEMO } from '../edition';
+import { IS_DEMO, DEFAULT_PIN } from '../edition';
 import { DemoBanner, DemoQuickAccess } from './Demo';
 
 // ---------------- Startbildschirm ----------------
@@ -28,7 +28,7 @@ export function StartScreen() {
           <button className="btn btn-xxl" onClick={() => go(hasProfiles ? 'achievements' : 'setup')}><span aria-hidden>⭐</span> Meine Erfolge</button>
           <button className="btn btn-xxl" onClick={() => go('settings')}><span aria-hidden>⚙️</span> Einstellungen</button>
           {IS_DEMO && <button className="btn btn-xxl demo-btn" onClick={() => setQuick(true)}><span aria-hidden>🧪</span> Stationen direkt ausprobieren</button>}
-          {IS_DEMO && <button className="btn btn-xl" onClick={() => go('teacher')}><span aria-hidden>👩‍🏫</span> Lehrkraft-Bereich ansehen (PIN 1234)</button>}
+          {IS_DEMO && <button className="btn btn-xl" onClick={() => go('teacher')}><span aria-hidden>👩‍🏫</span> Lehrkraft-Bereich ansehen (PIN {DEFAULT_PIN})</button>}
         </nav>
       </div>
       <button className="teacher-link" onClick={() => go('teacher')} aria-label="Lehrkraft-Bereich">🔒 Lehrkraft</button>

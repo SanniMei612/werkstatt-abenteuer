@@ -4,6 +4,7 @@ import { STATIONS, LEVEL_INFO } from '../data/stations';
 import { fieldOfStation } from '../data/board';
 import type { ClassResult, Level, StationId } from '../types';
 import { visitField } from '../game';
+import { DEFAULT_PIN } from '../edition';
 import { Modal } from './common';
 import { LevelPicker } from './Screens';
 
@@ -12,7 +13,7 @@ export function DemoBanner() {
   return (
     <div className="demo-banner" role="note">
       <strong>🧪 Testversion für Lehrkräfte</strong> – nicht für Schülerinnen und Schüler.
-      Lehrkraft-PIN: <strong>1234</strong>. Alles bleibt nur auf diesem Gerät.
+      Lehrkraft-PIN: <strong>{DEFAULT_PIN}</strong>. Alles bleibt nur auf diesem Gerät.
     </div>
   );
 }

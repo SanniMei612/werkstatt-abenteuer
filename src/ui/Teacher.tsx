@@ -6,7 +6,7 @@ import { BANKS, BANK_NAMES } from '../data/banks';
 import { AVATARS } from '../data/avatars';
 import type { BankId, ChoiceItem, ChoiceOption, ClassResult, Competence, Level, Profile } from '../types';
 import PhotoManager from './PhotoManager';
-import { IS_DEMO } from '../edition';
+import { IS_DEMO, DEFAULT_PIN } from '../edition';
 import { sampleClass } from './Demo';
 import { decodeProgress } from '../lib/progressCode';
 import { hashPin, newSalt, lockRemaining, registerFail, registerSuccess } from '../lib/pin';
@@ -26,7 +26,7 @@ export default function Teacher() {
   const pending = useStore((s) => s.pendingImport);
   const [tab, setTab] = useState<Tab>('klasse');
   const pinLen = t.pinHash ? t.pinLen ?? 4 : t.pin.length;
-  const isDefault = !t.pinHash && t.pin === '1234';
+  const isDefault = !IS_DEMO && !t.pinHash && t.pin === DEFAULT_PIN;
 
   // Wartezeit herunterzählen
   useEffect(() => {
@@ -57,7 +57,7 @@ export default function Teacher() {
         if (!t.pinHash) {
           const salt = newSalt();
           const h = await hashPin(v, salt);
-          update((tt) => ({ ...tt, pin: '', pinHash: h, pinSalt: salt, pinLen: v.length, pinIsDefault: v === '1234' }));
+          update((tt) => ({ ...tt, pin: '', pinHash: h, pinSalt: salt, pinLen: v.length, pinIsDefault: !IS_DEMO && v === DEFAULT_PIN }));
         }
         unlock(true);
       } else {
@@ -77,7 +77,7 @@ export default function Teacher() {
       <div className="screen teacher-lock">
         <header className="screen-head"><button className="btn btn-ghost" onClick={() => go('start')} aria-label="Zurück">⬅</button><h2>🔒 Lehrkraft-Bereich</h2></header>
         {pending && <p className="note">📲 Ein Lernstand wurde empfangen. Nach der PIN wird er in Ihre Klassenübersicht übernommen.</p>}
-        <p>Bitte PIN eingeben.{isDefault ? ' (Voreinstellung: 1234 – bitte gleich ändern.)' : ''}</p>
+        <p>Bitte PIN eingeben.{isDefault ? ' (Voreinstellung: 1234 – bitte gleich ändern.)' : IS_DEMO ? ` (Testversion: ${DEFAULT_PIN})` : ''}</p>
         <div className="pin-dots" aria-live="polite">{Array.from({ length: pinLen }).map((_, i) => <span key={i} className={i < entry.length ? 'full' : ''} />)}</div>
         {err && <p className="error" role="alert">{err}</p>}
         {wait > 0 && <p className="error">⏳ Noch {wait} s</p>}

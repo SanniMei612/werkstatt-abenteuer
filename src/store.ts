@@ -7,7 +7,7 @@ import { FIELDS, fieldOfStation } from './data/board';
 import { STATIONS, STATION_BY_ID } from './data/stations';
 import { BANKS } from './data/banks';
 import { AVATARS } from './data/avatars';
-import { STORAGE_KEY } from './edition';
+import { STORAGE_KEY, DEFAULT_PIN, IS_DEMO } from './edition';
 import { speak, stopSpeaking } from './lib/speech';
 
 export type Screen = 'start' | 'setup' | 'game' | 'achievements' | 'settings' | 'teacher';
@@ -30,7 +30,7 @@ export const defaultPrefs = (): Prefs => ({
 });
 
 const defaultTeacher = (): TeacherConfig => ({
-  pin: '1234',
+  pin: DEFAULT_PIN,
   stations: {},
   sessionMinutes: 0,
   customItems: {},
@@ -367,7 +367,11 @@ function sanitizeSaved(raw: unknown): Partial<State> {
       t.pinHash = r.pinHash; t.pinSalt = r.pinSalt.slice(0, 64); t.pinLen = clampInt(r.pinLen, 4, 8, 4); t.pin = '';
       t.pinIsDefault = r.pinIsDefault === true;
     }
-    if (!t.pinHash && !t.pin) t.pin = '1234';
+    if (!t.pinHash && !t.pin) t.pin = DEFAULT_PIN;
+    // Testversion: frühere Standard-PIN 1234 automatisch auf die neue Test-PIN umstellen
+    if (IS_DEMO && ((!t.pinHash && t.pin === '1234') || (t.pinHash && t.pinIsDefault))) {
+      t.pin = DEFAULT_PIN; delete t.pinHash; delete t.pinSalt; delete t.pinLen; t.pinIsDefault = false;
+    }
     t.sessionMinutes = clampInt(r.sessionMinutes, 0, 180, 0);
     if (isObj(r.stations)) {
       for (const st of STATIONS) {
