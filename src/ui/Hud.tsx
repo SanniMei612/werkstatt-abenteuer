@@ -10,6 +10,7 @@ import ToolViewer from '../three/ToolViewer';
 import { Modal, SayButton } from './common';
 import Map2D from './Map2D';
 import { speak } from '../lib/speech';
+import { IS_DEMO } from '../edition';
 
 // ---------------- Kopfzeile + Steuerung ----------------
 export function Hud() {
@@ -43,6 +44,7 @@ export function Hud() {
             {LEVEL_INFO[p.level].icon} <span className="hide-sm">{LEVEL_INFO[p.level].name}</span>
           </button>
         </div>
+        {IS_DEMO && <span className="demo-tag" title="Testversion für Lehrkräfte">TEST</span>}
         <div className="hud-stats" aria-label={`${countStars(p)} Sterne, ${done} von 15 Stationen`}>
           <span title="Sterne">⭐ {countStars(p)}</span>
           <span title="Stationen">🏁 {done}/15</span>

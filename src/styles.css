@@ -507,3 +507,14 @@ button { font: inherit; color: inherit; }
 .field.grow { flex: 1; min-width: 220px; }
 .class-table td, .class-table th { padding: 6px 3px; font-size: 0.9em; }
 .scroll { overflow-x: auto; }
+
+/* ---------- Testversion ---------- */
+.demo-banner { background: #fff3cd; border: 3px dashed #e67e22; color: #5a3a00; border-radius: 14px; padding: 8px 12px; margin-bottom: 10px; font-size: 0.9em; }
+.demo-btn { background: #fff3cd; border-color: #e67e22; }
+.demo-tag { background: #e67e22; color: #fff; font-weight: 900; border-radius: 8px; padding: 2px 8px; font-size: 0.8em; letter-spacing: 0.08em; }
+.demo-stations { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; margin: 12px 0; }
+.demo-station { display: grid; grid-template-columns: auto auto 1fr; gap: 2px 8px; align-items: center; text-align: left; padding: 10px; border-radius: 14px; border: 3px solid var(--line); background: var(--panel); cursor: pointer; color: var(--ink); min-height: 72px; }
+.demo-station span[aria-hidden] { font-size: 1.6em; }
+.demo-station small { grid-column: 1 / -1; color: var(--muted); }
+.demo-station:hover { border-color: var(--primary); }
+.start .modal-backdrop { pointer-events: auto; }

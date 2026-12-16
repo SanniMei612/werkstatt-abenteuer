@@ -1,7 +1,8 @@
 // Fotos werden ausschließlich lokal im Browser (IndexedDB) gespeichert.
 import type { ItemId, PhotoEntry } from '../types';
+import { PHOTO_DB } from '../edition';
 
-const DB = 'werkstatt-fotos';
+const DB = PHOTO_DB;
 const STORE = 'photos';
 
 interface Row { id: string; itemId: ItemId | 'none'; name: string; blob: Blob; created: number }

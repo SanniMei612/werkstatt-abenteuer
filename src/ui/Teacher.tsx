@@ -6,6 +6,8 @@ import { BANKS, BANK_NAMES } from '../data/banks';
 import { AVATARS } from '../data/avatars';
 import type { BankId, ChoiceItem, ChoiceOption, ClassResult, Competence, Level, Profile } from '../types';
 import PhotoManager from './PhotoManager';
+import { IS_DEMO } from '../edition';
+import { sampleClass } from './Demo';
 import { decodeProgress } from '../lib/progressCode';
 import { hashPin, newSalt, lockRemaining, registerFail, registerSuccess } from '../lib/pin';
 
@@ -22,7 +24,7 @@ export default function Teacher() {
   const [busy, setBusy] = useState(false);
   const [wait, setWait] = useState(lockRemaining());
   const pending = useStore((s) => s.pendingImport);
-  const [tab, setTab] = useState<Tab>(pending ? 'klasse' : 'zugang');
+  const [tab, setTab] = useState<Tab>('klasse');
   const pinLen = t.pinHash ? t.pinLen ?? 4 : t.pin.length;
   const isDefault = !t.pinHash && t.pin === '1234';
 
@@ -417,6 +419,7 @@ function ClassOverview() {
       <div className="row">
         <button className="btn" onClick={exportCSV} disabled={!results.length}>⬇️ Als CSV (Excel)</button>
         <button className="btn" onClick={() => window.print()} disabled={!results.length}>🖨️ Drucken</button>
+        {IS_DEMO && <button className="btn" onClick={() => { sampleClass().forEach((r) => add(r)); setMsg({ ok: true, text: 'Erfundene Beispieldaten für Nr. 1–8 geladen.' }); }}>🧪 Beispieldaten laden (erfunden)</button>}
         <span className="tiny">E = Entdecker · H = Handwerker · P = Werkstatt-Profi</span>
       </div>
       {!results.length ? <p>Noch keine Lernstände eingelesen.</p> : (

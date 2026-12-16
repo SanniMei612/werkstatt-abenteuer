@@ -2,6 +2,8 @@
 
 **Spielen:** https://sannimei612.github.io/werkstatt-abenteuer/
 
+**Testversion für Lehrkräfte:** https://sannimei612.github.io/werkstatt-abenteuer/test/ (eigener Speicher, Schnellzugriff auf alle Stationen, Beispieldaten)
+
 Die Website wird aus dem Zweig `gh-pages` ausgeliefert (fertig gebaute Dateien aus `npm run build`).
 
 3D-Lernspiel (Brettspiel im virtuellen Werkraum) für eine 5. Klasse der Förderschule:
@@ -13,6 +15,7 @@ Sägenarten, Schleifen von Holz, Sicherheit im Werkraum. React + TypeScript + Th
 npm install
 npm run dev        # Entwicklung: http://localhost:5173
 npm run build      # fertige Version in dist/
+VITE_EDITION=demo npx vite build --outDir dist-test   # Testversion für Kolleginnen und Kollegen
 npm run preview    # fertige Version testen
 ```
 

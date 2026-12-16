@@ -2,9 +2,11 @@ import { FIELDS, fieldOfStation } from './data/board';
 import { STATION_BY_ID } from './data/stations';
 import { activeProfile, nextOpenStation, useStore } from './store';
 import type { Profile, TaskId } from './types';
+import { IS_DEMO } from './edition';
 
 /** Darf ein Feld direkt angesteuert werden? (erledigte Felder und die nächste offene Station) */
 export function canVisit(p: Profile, idx: number): boolean {
+  if (IS_DEMO) return true; // Testversion: alle Stationen frei
   if (idx <= p.pos) return true;
   const next = nextOpenStation(p);
   const limit = next ? fieldOfStation(next).index : FIELDS.length - 1;

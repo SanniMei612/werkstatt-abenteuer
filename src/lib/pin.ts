@@ -1,3 +1,4 @@
+import { PIN_LOCK_KEY } from '../edition';
 // PIN-Schutz für den Lehrkraft-Bereich.
 // Die PIN wird nur als gesalzener Hash gespeichert, nie im Klartext.
 // Nach Fehlversuchen gibt es eine Wartezeit (Schutz gegen Durchprobieren).
@@ -35,7 +36,7 @@ export function newSalt(): string {
 }
 
 // ---- Wartezeit nach Fehlversuchen (überlebt auch ein Neuladen) ----
-const LOCK_KEY = 'werkstatt-pin-lock';
+const LOCK_KEY = PIN_LOCK_KEY;
 interface LockState { fails: number; until: number }
 
 function readLock(): LockState {

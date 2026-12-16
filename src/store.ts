@@ -7,6 +7,7 @@ import { FIELDS, fieldOfStation } from './data/board';
 import { STATIONS, STATION_BY_ID } from './data/stations';
 import { BANKS } from './data/banks';
 import { AVATARS } from './data/avatars';
+import { STORAGE_KEY } from './edition';
 import { speak, stopSpeaking } from './lib/speech';
 
 export type Screen = 'start' | 'setup' | 'game' | 'achievements' | 'settings' | 'teacher';
@@ -286,7 +287,7 @@ export const useStore = create<State>()(
       endSessionPause: () => set({ sessionOver: false, sessionStart: Date.now() }),
     }),
     {
-      name: 'werkstatt-abenteuer-v1',
+      name: STORAGE_KEY,
       version: 1,
       storage: createJSONStorage(() => localStorage),
       partialize: (s) => ({ profiles: s.profiles, activeId: s.activeId, teacher: s.teacher }),

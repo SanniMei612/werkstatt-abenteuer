@@ -4,6 +4,8 @@ import { AVATARS } from '../data/avatars';
 import { LEVEL_INFO, STATIONS } from '../data/stations';
 import type { Level } from '../types';
 import { SayButton, Toggle, useAutoRead } from './common';
+import { IS_DEMO } from '../edition';
+import { DemoBanner, DemoQuickAccess } from './Demo';
 
 // ---------------- Startbildschirm ----------------
 export function StartScreen() {
@@ -11,9 +13,12 @@ export function StartScreen() {
   const profiles = useStore((s) => s.profiles);
   const hasProfiles = Object.keys(profiles).length > 0;
   const text = 'Werkstatt-Abenteuer! Werde zum Säge- und Schleifprofi!';
+  const [quick, setQuick] = useState(false);
   return (
     <div className="start">
+      {quick && <DemoQuickAccess onClose={() => setQuick(false)} />}
       <div className="start-card">
+        {IS_DEMO && <DemoBanner />}
         <div className="start-logo" aria-hidden>🪚✨🛡️</div>
         <h1>Werkstatt-Abenteuer!</h1>
         <p className="subtitle">Werde zum Säge- und Schleifprofi!</p>
@@ -22,6 +27,8 @@ export function StartScreen() {
           <button className="btn btn-primary btn-xxl" onClick={() => go('setup')}><span aria-hidden>▶️</span> Spielen</button>
           <button className="btn btn-xxl" onClick={() => go(hasProfiles ? 'achievements' : 'setup')}><span aria-hidden>⭐</span> Meine Erfolge</button>
           <button className="btn btn-xxl" onClick={() => go('settings')}><span aria-hidden>⚙️</span> Einstellungen</button>
+          {IS_DEMO && <button className="btn btn-xxl demo-btn" onClick={() => setQuick(true)}><span aria-hidden>🧪</span> Stationen direkt ausprobieren</button>}
+          {IS_DEMO && <button className="btn btn-xl" onClick={() => go('teacher')}><span aria-hidden>👩‍🏫</span> Lehrkraft-Bereich ansehen (PIN 1234)</button>}
         </nav>
       </div>
       <button className="teacher-link" onClick={() => go('teacher')} aria-label="Lehrkraft-Bereich">🔒 Lehrkraft</button>
